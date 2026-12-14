@@ -1,0 +1,532 @@
+
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const SautSomaApp());
+}
+
+const navy = Color(0xFF102A43);
+const teal = Color(0xFF087F8C);
+const gold = Color(0xFFF4BD50);
+const pale = Color(0xFFF3F7FA);
+
+class SautSomaApp extends StatelessWidget {
+  const SautSomaApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'SAUT SOMA',
+      theme: ThemeData(
+        useMaterial3: true,
+        scaffoldBackgroundColor: pale,
+        colorScheme: ColorScheme.fromSeed(seedColor: teal),
+      ),
+      home: const MainPage(),
+    );
+  }
+}
+
+class MainPage extends StatefulWidget {
+  const MainPage({super.key});
+
+  @override
+  State<MainPage> createState() => _MainPageState();
+}
+
+class _MainPageState extends State<MainPage> {
+  int selectedIndex = 0;
+
+  final pages = const [
+    HomeScreen(),
+    CallScreen(),
+    TextScreen(),
+    HistoryScreen(),
+    SettingsScreen(),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: navy,
+        foregroundColor: Colors.white,
+        centerTitle: true,
+        title: const Text(
+          'SAUT SOMA',
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+            letterSpacing: 1.5,
+          ),
+        ),
+      ),
+      body: pages[selectedIndex],
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: selectedIndex,
+        onDestinationSelected: (index) {
+          setState(() => selectedIndex = index);
+        },
+        destinations: const [
+          NavigationDestination(
+            icon: Icon(Icons.home_outlined),
+            selectedIcon: Icon(Icons.home),
+            label: 'Nyumbani',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.call_outlined),
+            selectedIcon: Icon(Icons.call),
+            label: 'Simu',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.text_fields),
+            label: 'Maandishi',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.history),
+            label: 'Historia',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.settings_outlined),
+            label: 'Mipangilio',
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key});
+
+  void openFeature(BuildContext context, String title) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(title),
+        content: const Text(
+          'Kipengele hiki kipo kwenye maandalizi. '
+          'Tutaunganisha huduma yake halisi katika hatua za ujenzi.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('SAWA'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView(
+      padding: const EdgeInsets.all(18),
+      children: [
+        Container(
+          padding: const EdgeInsets.all(25),
+          decoration: BoxDecoration(
+            color: navy,
+            borderRadius: BorderRadius.circular(22),
+          ),
+          child: const Column(
+            children: [
+              Icon(
+                Icons.record_voice_over,
+                color: gold,
+                size: 65,
+              ),
+              SizedBox(height: 15),
+              Text(
+                'SAUT SOMA',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 27,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              SizedBox(height: 8),
+              Text(
+                'MAWASILIANO BILA VIKWAZO',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: gold,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 16,
+                ),
+              ),
+              SizedBox(height: 15),
+              Text(
+                'Teknolojia inayolenga kuondoa vikwazo '
+                'vya mawasiliano kwa watu wenye usikivu hafifu '
+                'na viziwi.',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: Colors.white,
+                  height: 1.5,
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 25),
+        const Text(
+          'Karibu! Ungependa kufanya nini?',
+          style: TextStyle(
+            fontSize: 19,
+            fontWeight: FontWeight.bold,
+            color: navy,
+          ),
+        ),
+        const SizedBox(height: 12),
+        FeatureCard(
+          icon: Icons.call,
+          title: 'PIGA SIMU',
+          description: 'Anza mawasiliano na mtu mwingine.',
+          onTap: () => openFeature(context, 'Kupiga simu'),
+        ),
+        FeatureCard(
+          icon: Icons.call_received,
+          title: 'POKEA SIMU',
+          description: 'Pokea simu na kufuatilia mawasiliano.',
+          onTap: () => openFeature(context, 'Kupokea simu'),
+        ),
+        FeatureCard(
+          icon: Icons.record_voice_over,
+          title: 'SAUTI KWENDA MAANDISHI',
+          description: 'Maneno yanayozungumzwa yaonekane kama maandishi.',
+          onTap: () => openFeature(context, 'Sauti kwenda maandishi'),
+        ),
+        FeatureCard(
+          icon: Icons.keyboard_voice,
+          title: 'MAANDISHI KWENDA SAUTI',
+          description: 'Maandishi yasomwe kwa sauti.',
+          onTap: () => openFeature(context, 'Maandishi kwenda sauti'),
+        ),
+        FeatureCard(
+          icon: Icons.people_alt_outlined,
+          title: 'MAWASILIANO YA WATU WAWILI',
+          description: 'Mfumo wa mawasiliano kwa pande zote mbili.',
+          onTap: () => openFeature(context, 'Mawasiliano ya watu wawili'),
+        ),
+        const SizedBox(height: 20),
+        const Center(
+          child: Text(
+            'SAUT SOMA © 2026',
+            style: TextStyle(color: Colors.black54),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class FeatureCard extends StatelessWidget {
+  final IconData icon;
+  final String title;
+  final String description;
+  final VoidCallback onTap;
+
+  const FeatureCard({
+    super.key,
+    required this.icon,
+    required this.title,
+    required this.description,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      color: Colors.white,
+      elevation: 1,
+      margin: const EdgeInsets.only(bottom: 12),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(17),
+      ),
+      child: ListTile(
+        contentPadding: const EdgeInsets.all(13),
+        leading: CircleAvatar(
+          radius: 26,
+          backgroundColor: const Color(0xFFE4F2F3),
+          child: Icon(icon, color: teal, size: 27),
+        ),
+        title: Text(
+          title,
+          style: const TextStyle(
+            color: navy,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        subtitle: Padding(
+          padding: const EdgeInsets.only(top: 5),
+          child: Text(description),
+        ),
+        trailing: const Icon(
+          Icons.arrow_forward_ios,
+          color: teal,
+          size: 17,
+        ),
+        onTap: onTap,
+      ),
+    );
+  }
+}
+
+class CallScreen extends StatelessWidget {
+  const CallScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const SizedBox(height: 25),
+          const Icon(Icons.call, color: teal, size: 75),
+          const SizedBox(height: 20),
+          const Text(
+            'MAWASILIANO YA SIMU',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: navy,
+              fontWeight: FontWeight.bold,
+              fontSize: 22,
+            ),
+          ),
+          const SizedBox(height: 20),
+          const TextField(
+            keyboardType: TextInputType.phone,
+            decoration: InputDecoration(
+              labelText: 'Namba ya simu',
+              hintText: 'Mfano: 07XXXXXXXX',
+              prefixIcon: Icon(Icons.phone),
+              border: OutlineInputBorder(),
+            ),
+          ),
+          const SizedBox(height: 20),
+          FilledButton.icon(
+            style: FilledButton.styleFrom(
+              backgroundColor: teal,
+              padding: const EdgeInsets.all(16),
+            ),
+            onPressed: () => showInfo(context, 'Kupiga simu'),
+            icon: const Icon(Icons.call),
+            label: const Text('PIGA SIMU'),
+          ),
+          const SizedBox(height: 12),
+          OutlinedButton.icon(
+            onPressed: () => showInfo(context, 'Kupokea simu'),
+            icon: const Icon(Icons.call_received),
+            label: const Text('POKEA SIMU'),
+          ),
+          const SizedBox(height: 20),
+          const Text(
+            'Mfumo wa simu halisi na kuonyesha maneno ya '
+            'mazungumzo utaunganishwa katika hatua za maendeleo.',
+            textAlign: TextAlign.center,
+            style: TextStyle(color: Colors.black54),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class TextScreen extends StatefulWidget {
+  const TextScreen({super.key});
+
+  @override
+  State<TextScreen> createState() => _TextScreenState();
+}
+
+class _TextScreenState extends State<TextScreen> {
+  final controller = TextEditingController();
+
+  @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView(
+      padding: const EdgeInsets.all(20),
+      children: [
+        const Icon(Icons.text_fields, size: 65, color: teal),
+        const SizedBox(height: 15),
+        const Text(
+          'MAWASILIANO KWA MAANDISHI',
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            fontSize: 21,
+            fontWeight: FontWeight.bold,
+            color: navy,
+          ),
+        ),
+        const SizedBox(height: 20),
+        const Text(
+          'Andika ujumbe wako hapa:',
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
+        const SizedBox(height: 10),
+        TextField(
+          controller: controller,
+          maxLines: 5,
+          decoration: InputDecoration(
+            hintText: 'Andika ujumbe...',
+            filled: true,
+            fillColor: Colors.white,
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(15),
+            ),
+          ),
+        ),
+        const SizedBox(height: 15),
+        FilledButton.icon(
+          style: FilledButton.styleFrom(
+            backgroundColor: teal,
+            padding: const EdgeInsets.all(15),
+          ),
+          onPressed: () {
+            if (controller.text.trim().isEmpty) {
+              showInfo(context, 'Tafadhali andika ujumbe kwanza.');
+            } else {
+              showInfo(
+                context,
+                'Ujumbe wako: ${controller.text}\n'
+                'Kutuma ujumbe kutahitaji kuunganishwa na mfumo wa mawasiliano.',
+              );
+            }
+          },
+          icon: const Icon(Icons.send),
+          label: const Text('ENDELEA'),
+        ),
+        const SizedBox(height: 20),
+        OutlinedButton.icon(
+          onPressed: () => showInfo(
+            context,
+            'Utambuzi wa sauti na kubadilisha kuwa maandishi '
+            'utaunganishwa katika hatua inayofuata.',
+          ),
+          icon: const Icon(Icons.mic),
+          label: const Text('BADILISHA SAUTI KUWA MAANDISHI'),
+        ),
+      ],
+    );
+  }
+}
+
+class HistoryScreen extends StatelessWidget {
+  const HistoryScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView(
+      padding: const EdgeInsets.all(20),
+      children: [
+        const Icon(Icons.history, size: 65, color: teal),
+        const SizedBox(height: 15),
+        const Text(
+          'HISTORIA YA MAWASILIANO',
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            color: navy,
+            fontWeight: FontWeight.bold,
+            fontSize: 21,
+          ),
+        ),
+        const SizedBox(height: 25),
+        const Icon(Icons.inbox_outlined, size: 55, color: Colors.grey),
+        const SizedBox(height: 10),
+        const Text(
+          'Bado hakuna historia ya mawasiliano.',
+          textAlign: TextAlign.center,
+          style: TextStyle(color: Colors.black54),
+        ),
+        const SizedBox(height: 10),
+        const Text(
+          'Historia itaanza kuonekana baada ya kuunganisha '
+          'mfumo wa simu na kuhifadhi taarifa.',
+          textAlign: TextAlign.center,
+        ),
+      ],
+    );
+  }
+}
+
+class SettingsScreen extends StatelessWidget {
+  const SettingsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView(
+      padding: const EdgeInsets.all(20),
+      children: [
+        const Icon(Icons.settings, size: 65, color: teal),
+        const SizedBox(height: 15),
+        const Text(
+          'MIPANGILIO',
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            color: navy,
+            fontWeight: FontWeight.bold,
+            fontSize: 22,
+          ),
+        ),
+        const SizedBox(height: 20),
+        const ListTile(
+          leading: Icon(Icons.person, color: teal),
+          title: Text('Akaunti ya mtumiaji'),
+          subtitle: Text('Mipangilio ya akaunti'),
+        ),
+        const Divider(),
+        const ListTile(
+          leading: Icon(Icons.language, color: teal),
+          title: Text('Lugha'),
+          subtitle: Text('Kiswahili'),
+        ),
+        const Divider(),
+        const ListTile(
+          leading: Icon(Icons.accessibility_new, color: teal),
+          title: Text('Upatikanaji'),
+          subtitle: Text('Mipangilio ya urahisi wa matumizi'),
+        ),
+        const Divider(),
+        ListTile(
+          leading: const Icon(Icons.help_outline, color: teal),
+          title: const Text('Msaada'),
+          onTap: () => showInfo(
+            context,
+            'Karibu SAUT SOMA. Msaada wa watumiaji '
+            'utaongezwa katika hatua zinazofuata.',
+          ),
+        ),
+        const Divider(),
+        const ListTile(
+          leading: Icon(Icons.info_outline, color: teal),
+          title: Text('Kuhusu SAUT SOMA'),
+          subtitle: Text('Mawasiliano Bila Vikwazo'),
+        ),
+      ],
+    );
+  }
+}
+
+void showInfo(BuildContext context, String message) {
+  showDialog(
+    context: context,
+    builder: (context) => AlertDialog(
+      title: const Text('SAUT SOMA'),
+      content: Text(message),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('SAWA'),
+        ),
+      ],
+    ),
+  );
+}
