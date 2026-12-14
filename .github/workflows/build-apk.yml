@@ -45,6 +45,10 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
         working-directory: ${{ env.PROJECT_DIR }}
+              - name: Check old Android embedding
+        run: |
+          grep -RInE 'io\.flutter\.app|FlutterApplication|SplashScreenUntilFirstFrame' android || true
+        working-directory: ${{ env.PROJECT_DIR }}
 
       - name: Build APK
         run: flutter build apk --release
