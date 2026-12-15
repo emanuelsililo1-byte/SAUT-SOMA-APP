@@ -1,0 +1,14 @@
+SAUT SOMA - MRADI WA DESIGN INAYOFANANA NA PICHA
+
+1. Hii ZIP ina code za Flutter za skrini zilizoonyeshwa kwenye picha: Splash, Login, Sajili, Dashboard, Simu (muonekano), Ujumbe, Mipangilio na Kuhusu.
+2. Huu ni mradi wa kujaribu muonekano. Simu halisi kati ya watumiaji wawili, server, WebRTC na usimbaji fiche bado havijaunganishwa.
+3. Fungua ZIP na utoe mafaili (Extract).
+4. Fungua folda hii kama mradi wa Flutter kwenye kompyuta au mazingira yenye Flutter SDK na Android SDK.
+5. Kwenye Terminal endesha:
+   flutter pub get
+   flutter run
+6. Kutengeneza APK ya majaribio:
+   flutter build apk --debug
+7. APK itapatikana: build/app/outputs/flutter-apk/app-debug.apk
+
+Kumbuka: Acode ni editor tu; haiwezi peke yake kutengeneza APK bila Flutter SDK na Android SDK. Kama unatumia simu pekee, tumia mazingira ya cloud yanayounga mkono Flutter Android build au kompyuta.
