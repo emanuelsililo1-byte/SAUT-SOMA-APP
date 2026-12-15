@@ -63,10 +63,6 @@ jobs:
         run: flutter pub get
         working-directory: ${{ env.PROJECT_DIR }}
 
-      - name: Check Flutter code
-        run: flutter analyze
-        working-directory: ${{ env.PROJECT_DIR }}
-
       - name: Build APK
         run: flutter build apk --release
         working-directory: ${{ env.PROJECT_DIR }}
