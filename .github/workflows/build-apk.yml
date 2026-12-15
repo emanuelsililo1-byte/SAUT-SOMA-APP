@@ -59,6 +59,33 @@ jobs:
           fi
         working-directory: ${{ env.PROJECT_DIR }}
 
+      - name: Fix main.dart location
+        shell: bash
+        run: |
+          set -e
+          mkdir -p lib
+
+          if [ ! -f lib/main.dart ]; then
+            FOUND=$(find . -type f -name main.dart \
+              -not -path './.git/*' \
+              -not -path './build/*' \
+              -not -path './.dart_tool/*' \
+              -print -quit)
+
+            if [ -z "$FOUND" ]; then
+              echo "ERROR: main.dart haipo ndani ya ZIP."
+              find . -maxdepth 4 -type f | head -100
+              exit 1
+            fi
+
+            cp "$FOUND" lib/main.dart
+          fi
+
+          test -s lib/main.dart
+          echo "lib/main.dart imepatikana."
+        working-directory: ${{ env.PROJECT_DIR }}
+        
+
       - name: Install dependencies
         run: flutter pub get
         working-directory: ${{ env.PROJECT_DIR }}
