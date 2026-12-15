@@ -52,7 +52,7 @@ jobs:
           channel: stable
           cache: true
 
-      - name: Create Android files if missing
+      - name: Create Android files
         run: |
           if [ ! -d android ]; then
             flutter create --platforms=android --org com.sautsoma .
@@ -61,4 +61,21 @@ jobs:
 
       - name: Install dependencies
         run: flutter pub get
-        working
+        working-directory: ${{ env.PROJECT_DIR }}
+
+      - name: Check Flutter code
+        run: flutter analyze
+        working-directory: ${{ env.PROJECT_DIR }}
+
+      - name: Build APK
+        run: flutter build apk --release
+        working-directory: ${{ env.PROJECT_DIR }}
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: SAUT-SOMA-APK
+          path: ${{ env.PROJECT_DIR }}/build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+          retention-days: 14
+          
