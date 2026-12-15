@@ -1,0 +1,239 @@
+name: SAUT SOMA - Build APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Tengeneza SAUT SOMA APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Andaa mazingira
+        uses: actions/checkout@v4
+
+      - name: Weka Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Weka Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Tengeneza project mpya ya Flutter
+        shell: bash
+        run: |
+          set -e
+          mkdir -p "$RUNNER_TEMP/SAUT_SOMA/lib"
+          cd "$RUNNER_TEMP/SAUT_SOMA"
+
+          cat > pubspec.yaml <<'PUBSPEC'
+          name: saut_soma
+          description: SAUT SOMA - Mawasiliano bila vikwazo.
+          publish_to: 'none'
+          version: 1.0.0+1
+
+          environment:
+            sdk: '>=3.4.0 <4.0.0'
+
+          dependencies:
+            flutter:
+              sdk: flutter
+
+          dev_dependencies:
+            flutter_test:
+              sdk: flutter
+            flutter_lints: ^5.0.0
+
+          flutter:
+            uses-material-design: true
+          PUBSPEC
+
+          cat > lib/main.dart <<'DART'
+          import 'package:flutter/material.dart';
+
+          void main() => runApp(const SautSomaApp());
+
+          class SautSomaApp extends StatelessWidget {
+            const SautSomaApp({super.key});
+
+            @override
+            Widget build(BuildContext context) {
+              const navy = Color(0xFF102A43);
+              const gold = Color(0xFFF4BD50);
+              return MaterialApp(
+                debugShowCheckedModeBanner: false,
+                title: 'SAUT SOMA',
+                theme: ThemeData(
+                  colorScheme: ColorScheme.fromSeed(
+                    seedColor: navy,
+                    primary: navy,
+                    secondary: gold,
+                  ),
+                  useMaterial3: true,
+                ),
+                home: const HomePage(),
+              );
+            }
+          }
+
+          class HomePage extends StatelessWidget {
+            const HomePage({super.key});
+
+            void showInfo(BuildContext context, String message) {
+              showDialog<void>(
+                context: context,
+                builder: (context) => AlertDialog(
+                  title: const Text('SAUT SOMA'),
+                  content: Text(message),
+                  actions: [
+                    TextButton(
+                      onPressed: () => Navigator.pop(context),
+                      child: const Text('SAWA'),
+                    ),
+                  ],
+                ),
+              );
+            }
+
+            @override
+            Widget build(BuildContext context) {
+              const navy = Color(0xFF102A43);
+              const gold = Color(0xFFF4BD50);
+              return Scaffold(
+                backgroundColor: const Color(0xFFF5F7FA),
+                appBar: AppBar(
+                  backgroundColor: navy,
+                  foregroundColor: Colors.white,
+                  centerTitle: true,
+                  title: const Text(
+                    'SAUT SOMA',
+                    style: TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                ),
+                body: ListView(
+                  padding: const EdgeInsets.all(20),
+                  children: [
+                    const SizedBox(height: 22),
+                    const CircleAvatar(
+                      radius: 48,
+                      backgroundColor: navy,
+                      child: Icon(Icons.hearing_disabled,
+                          size: 52, color: gold),
+                    ),
+                    const SizedBox(height: 18),
+                    const Text(
+                      'MAWASILIANO BILA VIKWAZO',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: navy,
+                        fontSize: 19,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    const Text(
+                      'Karibu SAUT SOMA. Teknolojia inayolenga kurahisisha mawasiliano kwa watu wenye changamoto za kusikia.',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: 15, height: 1.5),
+                    ),
+                    const SizedBox(height: 28),
+                    _FeatureTile(
+                      icon: Icons.call,
+                      title: 'Mawasiliano ya simu',
+                      subtitle: 'Huduma ya simu inatengenezwa.',
+                      onTap: () => showInfo(context,
+                          'Huduma ya simu halisi bado haijaunganishwa.'),
+                    ),
+                    _FeatureTile(
+                      icon: Icons.record_voice_over,
+                      title: 'Sauti kwenda maandishi',
+                      subtitle: 'Badilisha maneno yanayozungumzwa kuwa maandishi.',
+                      onTap: () => showInfo(context,
+                          'Kipengele cha kutambua sauti kitaongezwa katika toleo lijalo.'),
+                    ),
+                    _FeatureTile(
+                      icon: Icons.history,
+                      title: 'Historia ya mawasiliano',
+                      subtitle: 'Historia ya matumizi ya huduma.',
+                      onTap: () => showInfo(
+                          context, 'Historia bado haijaunganishwa.'),
+                    ),
+                    _FeatureTile(
+                      icon: Icons.settings,
+                      title: 'Mipangilio',
+                      subtitle: 'Mipangilio ya programu.',
+                      onTap: () => showInfo(
+                          context, 'Mipangilio bado inatengenezwa.'),
+                    ),
+                    const SizedBox(height: 18),
+                    const Text(
+                      'Toleo la mwanzo la muonekano wa programu. Kupiga simu, speech-to-text na end-to-end encryption bado havijatekelezwa.',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: 12, color: Colors.black54),
+                    ),
+                  ],
+                ),
+              );
+            }
+          }
+
+          class _FeatureTile extends StatelessWidget {
+            const _FeatureTile({
+              required this.icon,
+              required this.title,
+              required this.subtitle,
+              required this.onTap,
+            });
+
+            final IconData icon;
+            final String title;
+            final String subtitle;
+            final VoidCallback onTap;
+
+            @override
+            Widget build(BuildContext context) {
+              return Card(
+                margin: const EdgeInsets.only(bottom: 12),
+                child: ListTile(
+                  leading: CircleAvatar(
+                    backgroundColor: const Color(0xFFE7EEF5),
+                    child: Icon(icon, color: const Color(0xFF102A43)),
+                  ),
+                  title: Text(title,
+                      style: const TextStyle(fontWeight: FontWeight.bold)),
+                  subtitle: Text(subtitle),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: onTap,
+                ),
+              );
+            }
+          }
+          DART
+
+          flutter create --platforms=android --org com.sautsoma .
+          flutter pub get
+
+          echo "SAUT SOMA Flutter project imetengenezwa."
+
+      - name: Jenga APK
+        run: flutter build apk --release
+        working-directory: ${{ runner.temp }}/SAUT_SOMA
+
+      - name: Hifadhi APK kwa kupakua
+        uses: actions/upload-artifact@v4
+        with:
+          name: SAUT-SOMA-APK
+          path: ${{ runner.temp }}/SAUT_SOMA/build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+          retention-days: 14
