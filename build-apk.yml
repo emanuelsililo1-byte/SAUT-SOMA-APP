@@ -1,0 +1,53 @@
+name: Build SAUT SOMA APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pakua repository
+        uses: actions/checkout@v4
+
+      - name: Weka Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Weka Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Hakiki mafaili muhimu
+        run: |
+          test -f pubspec.yaml
+          test -f lib/main.dart
+
+      - name: Tengeneza mafaili ya Android
+        run: flutter create --platforms=android --org com.sautsoma .
+
+      - name: Pakua dependencies
+        run: flutter pub get
+
+      - name: Kagua code
+        run: flutter analyze
+
+      - name: Tengeneza APK
+        run: flutter build apk --release
+
+      - name: Hifadhi APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: SAUT-SOMA-APK
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+          retention-days: 14
